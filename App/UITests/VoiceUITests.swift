@@ -133,7 +133,7 @@ final class VoiceUITests: XCTestCase {
         play("sabe")
         let talking = wait("fase speaking")
         play("eco")
-        wait("ouviu .*(santos|caf|curitiba)", from: talking, 25)
+        wait("ouviu .*(curitiba|trabalha|hospital)", from: talking, 25)
         let done = wait("fase listening", from: talking, 60)
         XCTAssertFalse(lines[talking..<done].contains { $0.contains("calou") }, "interrompeu a si mesmo")
     }

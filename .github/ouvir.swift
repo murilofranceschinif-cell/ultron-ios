@@ -11,6 +11,7 @@ import Speech
         print("OUVIU SFSpeech pt-BR no Mac: disponível \(SFSpeechRecognizer(locale: Locale(identifier: "pt-BR"))?.isAvailable ?? false)")
         guard let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: "pt-BR")) else { return print("OUVIU sem português") }
         do {
+            _ = try await AssetInventory.reserve(locale: locale)
             let probe = SpeechTranscriber(locale: locale, preset: .transcription)
             if let get = try await AssetInventory.assetInstallationRequest(supporting: [probe]) { try await get.downloadAndInstall() }
             for f in files {

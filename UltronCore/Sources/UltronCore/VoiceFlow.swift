@@ -135,7 +135,7 @@ public struct VoiceFlow: Sendable {
             return final ? [.fresh] : []
         case .speaking:
             if Speech.isStop(clean) { return stop(now) }
-            guard options.bargeIn, Speech.isBargeIn(text, speaking: said.joined(separator: " ")) else { return final ? [.fresh] : [] }
+            guard options.bargeIn, Speech.isBargeIn(clean, speaking: said.joined(separator: " "), strict: clean != text) else { return final ? [.fresh] : [] }
             _ = listen(now)
             transcript = clean
             return [.stopAnswer] + (final ? close() : [])

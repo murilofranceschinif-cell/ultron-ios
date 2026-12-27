@@ -72,13 +72,18 @@ public enum Speech {
         heard.words.joined(separator: " ").matches(stopPattern)
     }
 
-    /// Você falando por cima: 3 palavras ou mais, e menos de 30% delas são do que ele está dizendo.
-    public static func isBargeIn(_ heard: String, speaking: String) -> Bool {
-        let said = speaking.words
-        let long = heard.words.filter { $0.count > 3 }
-        guard long.count >= 3 else { return false }
-        let his = long.filter { w in said.contains { $0 == w || $0.hasPrefix(w.prefix(4)) } }
-        return Double(his.count) < 0.3 * Double(long.count)
+    /// Palavras que aparecem em qualquer frase: não dizem quem está falando.
+    private static let small: Set<String> = ["a", "o", "e", "as", "os", "de", "do", "da", "dos", "das", "em", "no", "na", "um", "uma", "que", "se", "com", "por",
+                                             "ah", "eh", "hum", "uhum", "ta", "ne", "ok", "oi", "sim", "certo", "entao"]
+
+    /// Você falando por cima: 3 palavras ou mais, e menos de 30% das que importam são do que ele está dizendo.
+    /// `strict`: havia eco da voz dele junto, então precisa de mais palavras para ter certeza.
+    public static func isBargeIn(_ heard: String, speaking: String, strict: Bool = false) -> Bool {
+        let all = heard.words, said = speaking.words
+        let mine = all.filter { !small.contains($0) }
+        guard all.count >= 3, mine.count >= (strict ? 3 : 2) else { return false }
+        let his = mine.filter { w in said.contains { $0 == w || w.count > 3 && $0.hasPrefix(w.prefix(4)) } }
+        return Double(his.count) < 0.3 * Double(mine.count)
     }
 
     /// O microfone ouviu a própria voz do ULTRON: 4 palavras ou mais, 70% em sequências que ele acabou de dizer.
@@ -135,9 +140,18 @@ public enum Speech {
 
     /// Parece uma frase inteira? Então não precisa esperar a pausa toda.
     public static func soundsFinished(_ text: String) -> Bool {
-        guard let last = text.words.last else { return false }
-        return !["a", "o", "e", "ou", "mas", "porque", "que", "de", "do", "da", "dos", "das", "para", "pra", "com", "em", "um", "uma", "no", "na", "por", "se",
-                 "quando", "ao", "as", "os", "meu", "minha", "tipo", "entao", "hum", "ah", "sobre", "ate", "sem"].contains(last)
+        let w = text.words
+        guard let last = w.last else { return false }
+        if ["a", "o", "e", "ou", "mas", "porque", "que", "de", "do", "da", "dos", "das", "para", "pra", "com", "em", "um", "uma", "no", "na", "por", "se",
+            "quando", "ao", "as", "os", "meu", "minha", "tipo", "entao", "hum", "ah", "sobre", "ate", "sem"].contains(last) { return false }
+        // “Ligue…”, “me lembra…”: falta dizer o quê.
+        let orders = "lig(?:a|ue|ar)|abr(?:e|a|ir)|cri(?:a|e|ar)|lembr(?:a|e|ar)|mar(?:ca|que|car)|mand(?:a|e|ar)|envi(?:a|e|ar)|escrev(?:e|a|er)|to(?:ca|que|car)|procur(?:a|e|ar)|pesquis(?:a|e|ar)|apag(?:a|ue|ar)|coloc(?:a|ar)|coloque|adicion(?:a|e|ar)|anot(?:a|e|ar)|telefon(?:a|e|ar)|calcul(?:a|e|ar)|timer|alarme"
+        if w.count <= 3, last.matches("^(?:\(orders))$") { return false }
+        // Número de telefone dito em blocos: espera os 8 algarismos.
+        if last.allSatisfy(\.isNumber), w.contains(where: { $0.matches("^(?:lig(?:a|ue|ar)|telefon(?:a|e|ar)|numero)$") }) {
+            return w.joined().filter(\.isNumber).count >= 8
+        }
+        return true
     }
 
     /// Resposta a “Confirma?”. Só um sim claro e sozinho vale; qualquer outra coisa é nil.
