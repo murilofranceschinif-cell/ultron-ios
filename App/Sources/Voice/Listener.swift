@@ -39,7 +39,7 @@ final class Listener {
     /// 0 a 1, para a esfera.
     var level: Float { running ? pump.level : 0 }
 
-    static var allowed: Bool { AVAudioApplication.shared.recordPermission == .granted && SFSpeechRecognizer.authorizationStatus() == .authorized }
+    nonisolated static var allowed: Bool { AVAudioApplication.shared.recordPermission == .granted && SFSpeechRecognizer.authorizationStatus() == .authorized }
 
     static func askPermission() async throws {
         guard await microphonePermission() else { throw Failure.microphone }
