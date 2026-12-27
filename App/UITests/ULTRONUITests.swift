@@ -138,6 +138,8 @@ extension XCTestCase {
     /// Escreve no registro o que estava na tela quando o teste falhou.
     func showIfFailed(_ app: XCUIApplication?) {
         guard let app, (testRun?.failureCount ?? 0) > 0 else { return }
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if board.exists { print("REGISTRO aviso do iOS\n" + board.debugDescription.split(separator: "\n").prefix(40).map { "  | " + $0.prefix(200) }.joined(separator: "\n")) }
         print("REGISTRO tela de \(name)\n" + app.debugDescription.split(separator: "\n").prefix(90).map { "  | " + $0.prefix(230) }.joined(separator: "\n"))
     }
 }

@@ -100,6 +100,7 @@ final class AppModel {
         listener.onLost = { [weak self] why in
             guard let self else { return }
             self.notice = why.localizedDescription
+            Probe.log("microfone perdido: \(why.localizedDescription)")
             self.perform(self.flow.micLost(self.now))
         }
         speaker.onStart = { [weak self] in
@@ -170,6 +171,7 @@ final class AppModel {
     /// O microfone e a esfera.
     func tapMic() {
         notice = nil
+        Probe.log("tocou no microfone; permitido: \(Listener.allowed)")
         if flow.phase == .listening { return perform(flow.tap(now)) }
         guard Listener.allowed else {
             Task {
@@ -228,6 +230,7 @@ final class AppModel {
             if was, fresh { listener.fresh() }
         } catch {
             notice = error.localizedDescription
+            Probe.log("microfone não abriu: \(error.localizedDescription)")
             listener.stop()
             speaker.micIsOpen = false
             perform(flow.micLost(now))

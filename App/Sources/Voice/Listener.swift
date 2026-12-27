@@ -45,8 +45,12 @@ final class Listener {
     nonisolated static var allowed: Bool { AVAudioApplication.shared.recordPermission == .granted && SFSpeechRecognizer.authorizationStatus() == .authorized }
 
     static func askPermission() async throws {
-        guard await microphonePermission() else { throw Failure.microphone }
-        guard await speechPermission() else { throw Failure.speech }
+        let mic = await microphonePermission()
+        Probe.log("permissão do microfone: \(mic)")
+        guard mic else { throw Failure.microphone }
+        let speech = await speechPermission()
+        Probe.log("permissão da fala: \(speech)")
+        guard speech else { throw Failure.speech }
     }
 
     // Fora do ator principal: o iOS chama estas respostas em outra fila.

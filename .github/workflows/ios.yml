@@ -41,7 +41,7 @@ jobs:
         with: { name: ULTRON-sem-assinatura, path: ULTRON-sem-assinatura.ipa }
 
   simulador:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -104,7 +104,10 @@ jobs:
       - name: Conversar
         run: |
           set -o pipefail
-          TEST_RUNNER_ULTRON_FALAS="$FALAS" xcodebuild test -project ULTRON.xcodeproj -scheme ULTRON -destination "id=$SIM" -derivedDataPath build \
+          xcodebuild build-for-testing -project ULTRON.xcodeproj -scheme ULTRON -destination "id=$SIM" -derivedDataPath build -quiet 2>&1 | grep -E "error:" || true
+          xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/ULTRON.app
+          xcrun simctl privacy "$SIM" grant microphone br.ultron.app
+          TEST_RUNNER_ULTRON_FALAS="$FALAS" xcodebuild test-without-building -project ULTRON.xcodeproj -scheme ULTRON -destination "id=$SIM" -derivedDataPath build \
             -resultBundlePath voz.xcresult -only-testing:ULTRONUITests/VoiceUITests \
             2>&1 | tee voz.log | grep -E "error:|Test Case|TEST|Executed|MEDIDA|REGISTRO|^  \||measured" || { tail -60 voz.log; exit 1; }
       - name: Separar as fotos da tela
@@ -116,6 +119,7 @@ jobs:
 
   # Só publica o que compilou e passou em todos os testes.
   publicar:
+    if: github.ref == 'refs/heads/main'
     needs: [nucleo, ipa, simulador]
     runs-on: ubuntu-latest
     permissions:
