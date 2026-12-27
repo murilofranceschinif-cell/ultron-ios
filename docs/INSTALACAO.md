@@ -22,11 +22,14 @@ Renovar não apaga conversas nem memórias, desde que você não remova o app.
 ## B. Sem Mac
 
 1. No computador, baixe `ULTRON-sem-assinatura.ipa` em [Releases](https://github.com/murilofranceschinif-cell/ultron-ios/releases/tag/teste).
-2. Instale o [Sideloadly](https://sideloadly.io) ou o [AltStore](https://altstore.io) no computador e conecte o iPhone pelo cabo.
-3. Abra o `.ipa` no programa e entre com um Apple ID. São programas de terceiros, não da Apple: se preferir, crie um Apple ID só para isso.
-4. Faça os passos 4 e 6 do caminho A.
+2. No Windows, instale o iTunes e o iCloud baixados do site da Apple, não os da Microsoft Store.
+3. Instale o [Sideloadly](https://sideloadly.io). O [AltStore](https://altstore.io) também serve. São programas de terceiros, não da Apple: se preferir, crie um Apple ID só para isso.
+4. Conecte o iPhone pelo cabo e toque em **Confiar** neste computador.
+5. Arraste o `.ipa` para o Sideloadly, escreva o Apple ID e clique em **Start**.
+6. No iPhone, em **Ajustes › Geral › VPN e Gerenciamento de Dispositivo**, toque no seu Apple ID e em **Confiar**.
+7. Ligue **Ajustes › Privacidade e Segurança › Modo de Desenvolvedor**. O iPhone reinicia. Abra o ULTRON.
 
-O `.ipa` do GitHub não tem assinatura. Ele não abre no iPhone sem o passo 3.
+O `.ipa` do GitHub não tem assinatura. Ele não abre no iPhone sem o passo 5.
 
 ## C. TestFlight
 

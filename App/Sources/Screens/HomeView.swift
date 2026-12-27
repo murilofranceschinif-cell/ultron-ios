@@ -17,7 +17,7 @@ struct HomeView: View {
         VStack(spacing: 0) {
             bar
             if chatting {
-                orb(maxWidth: 150).padding(.top, -14).padding(.bottom, -22)
+                orb(maxWidth: 140).padding(.top, -16)
                 ChatView()
             } else {
                 Spacer(minLength: 0)

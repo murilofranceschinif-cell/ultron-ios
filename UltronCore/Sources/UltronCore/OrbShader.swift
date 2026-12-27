@@ -89,7 +89,7 @@ public enum OrbShader {
             + 0.045f * sin(4.1f * bd.z + 2.7f * bd.x - 3.0f * th * 3.0f)
             + 0.10f * (1.0f - 0.6f * T) * cos(5.0f * atan2(bd.z, bd.x) + 2.0f * th + 1.3f * bd.y) * (1.0f - bd.y * bd.y)
             + 0.04f * (1.0f - 0.6f * T) * cos(3.0f * acos(clamp(bd.y, -1.0f, 1.0f)) - th);
-        nzb *= 0.4f;  // mais redonda que a original
+        nzb *= 0.13f + 0.3f * T;  // parada é uma esfera de verdade; pensando, ela se deforma
         nzb += ripple * 0.05f * sin(6.0f * bd.y + 4.0f * bd.x + u.time * 9.0f)
             + ripple * 0.03f * sin(8.0f * bd.z - 5.0f * bd.y - u.time * 12.0f);
         if (u.wk >= 0.0f) { nzb += 0.12f * sin(PI * u.wk) * sin(10.0f * bd.y - u.wk * 20.0f); }

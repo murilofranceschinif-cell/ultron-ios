@@ -14,13 +14,17 @@ Situação em 27 de dezembro de 2026.
 | Pareamento, chave errada, histórico, confirmação de ação, queda e reconexão | Contra o **servidor OpenUltron real**, com uma IA simulada |
 | Chave inválida no Google | Contra o serviço real |
 | Aparência da esfera em cada estado | O código do shader, rodado fora do iPhone |
+| Compilação do app para iPhone | GitHub, num Mac com o SDK do iOS 26.5 |
+| Apresentação, início, conversa sem IA, memória, lembrete, confirmação, ajustes, reabrir | 6 testes que usam o app num **iPhone simulado**, com fotos conferidas a olho |
+
+O resultado de cada versão fica na aba **Actions** do GitHub.
 
 ## Ainda não testado
 
 | O quê | Por quê |
 |---|---|
-| Compilação do app | Exige um Mac. A automação em `.github/workflows/ios.yml` faz isso no GitHub |
-| Telas, permissões, agenda, lembretes | Dependem da compilação. Os testes estão em `App/UITests` |
+| Instalação com o seu Apple ID | Só você pode fazer |
+| Agenda e contatos com dados reais | O iPhone simulado está vazio |
 | Microfone, voz, cancelamento de eco, câmera, ligação, alarmes | Só em um iPhone de verdade |
 | Modelo da Apple sem internet | Só em um iPhone com Apple Intelligence |
 | Conversa com uma IA real | Exige a sua chave |

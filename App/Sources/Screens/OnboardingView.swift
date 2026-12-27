@@ -63,10 +63,10 @@ private struct StepPage<C: View>: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(title).font(.largeTitle.bold())
-                    Text(sub).foregroundStyle(Color.soft)
+                    Text(title).font(.largeTitle.bold()).fixedSize(horizontal: false, vertical: true)
+                    Text(sub).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true)
                 }
-                .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 20, leading: 4, bottom: 4, trailing: 4))
+                .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 20, leading: 14, bottom: 14, trailing: 14))
             }
             content().listRowBackground(Color.panel)
         }
