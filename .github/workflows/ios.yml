@@ -78,18 +78,21 @@ jobs:
       - name: Gravar as falas
         run: |
           mkdir -p "$FALAS"
-          say -v '?' | grep pt_BR
-          grava() { say -v Luciana -o "/tmp/$1.aiff" "$2" && afconvert -f WAVE -d LEI16@16000 -c 1 "/tmp/$1.aiff" "$FALAS/$1.wav"; }
-          grava horas "Que horas são?"
-          grava dia "Que dia é hoje?"
-          grava sabe "O que você sabe sobre mim?"
-          grava para "Para!"
-          grava eco "Meu time do coração é o Santos Futebol Clube desde pequeno. Eu gosto de café forte sem açúcar logo depois de acordar."
-          grava ligar "Ligue para onze, quatro mil e dois, oitenta e nove, vinte e dois."
-          grava sim "Sim."
-          grava nao "Não."
-          grava timer "Timer de quinze segundos."
-          ls -la "$FALAS"
+          # nome, como se fala, como o reconhecedor escreve
+          grava() { say -v Luciana -o "/tmp/$1.aiff" "$2" && afconvert -f WAVE -d LEI16@16000 -c 1 "/tmp/$1.aiff" "$FALAS/$1.wav" && echo "$3" > "$FALAS/$1.txt"; }
+          grava horas "Que horas são?" "Que horas são"
+          grava dia "Que dia é hoje?" "Que dia é hoje"
+          grava sabe "O que você sabe sobre mim?" "O que você sabe sobre mim"
+          grava para "Para!" "Para"
+          grava eco "Meu time do coração é o Santos Futebol Clube desde pequeno. Eu gosto de café forte sem açúcar logo depois de acordar." "meu time do coração é o Santos Futebol Clube desde pequeno eu gosto de café forte sem açúcar logo depois de acordar"
+          grava ligar "Ligue para onze, quatro mil e dois, oitenta e nove, vinte e dois." "Ligue para 11 4002-8922"
+          grava sim "Sim." "Sim"
+          grava nao "Não." "Não"
+          grava timer "Timer de quinze segundos." "Timer de 15 segundos"
+      - name: O reconhecimento da Apple entende as falas?
+        continue-on-error: true
+        timeout-minutes: 6
+        run: swiftc -parse-as-library -swift-version 5 .github/ouvir.swift -o /tmp/ouvir && /tmp/ouvir "$FALAS"
       - name: Preparar o iPhone
         run: |
           ID=$(xcrun simctl list devices available -j | python3 -c "

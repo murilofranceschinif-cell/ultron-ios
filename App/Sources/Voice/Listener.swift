@@ -35,6 +35,7 @@ final class Listener {
     private var configObserver: NSObjectProtocol?
     #if DEBUG && targetEnvironment(simulator)
     private var testMic: TestMic?
+    private var testHeard = ""
     #endif
 
     var running: Bool { engine != nil }
@@ -65,7 +66,12 @@ final class Listener {
         self.preferLocal = preferLocal
         if localOnly, !worksOffline || localFailed { throw Failure.needsLocal }
         if running { return }
-        guard let recognizer, recognizer.isAvailable else { throw Failure.unavailable }
+        #if DEBUG && targetEnvironment(simulator)
+        let ready = Probe.folder != nil || recognizer?.isAvailable == true
+        #else
+        let ready = recognizer?.isAvailable == true
+        #endif
+        guard ready else { throw Failure.unavailable }
         failures = []
         do { try open() } catch let f as Failure { throw f } catch { throw Failure.audio(error.localizedDescription) }
         fresh()
@@ -77,7 +83,15 @@ final class Listener {
             try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
             try AVAudioSession.sharedInstance().setActive(true)
             let mic = TestMic(), pump = self.pump
-            mic.start { pump.take($0) }
+            mic.start({ pump.take($0) }, word: { [weak self] w in
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        guard let self else { return }
+                        self.testHeard += (self.testHeard.isEmpty ? "" : " ") + w
+                        self.got(self.generation, self.testHeard, false, false, true)
+                    }
+                }
+            })
             testMic = mic
             engine = AVAudioEngine()
             return
@@ -133,6 +147,14 @@ final class Listener {
 
     /// Começa um reconhecimento novo, sem fechar o microfone.
     func fresh() {
+        #if DEBUG && targetEnvironment(simulator)
+        if testMic != nil {
+            generation += 1
+            text = SpokenText()
+            testHeard = ""
+            return
+        }
+        #endif
         guard running, let recognizer else { return }
         generation += 1
         let mine = generation
