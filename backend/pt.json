@@ -1,0 +1,14 @@
+{
+  "code": "pt",
+  "name": "Portuguese (Brazil)",
+  "script": "",
+  "tts_voice": "pt-BR-AntonioNeural",
+  "yes": "sim|isso( mesmo)?|confirm(o|a|ado)|pode( sim| mandar| enviar| fazer| confirmar)?|manda( ver)?|envia|claro|com certeza",
+  "yes_and": "sim|isso|claro|pode",
+  "no": "n[ãa]o|cancel(a|ar|e)|par(a|e|ar)|deixa( pra l[áa])?|esquece",
+  "remember": "lembr(a|e|ar) (de )?que|se lembr(a|e) (de )?que|guard(a|e) (que|isso|na mem[óo]ria)|anot(a|e) (que|isso|a[íi])|n[ãa]o (se )?esque[çc](a|e)",
+  "forget": "esquec(e|er)|esque[çc]a|apag(a|ue|ar)|remov(a|e|er)|delet(a|e|ar)",
+  "remind": "me lembr(a|e) (de|às|as|amanh[ãa]|em|daqui)|lembrete|alarme|me acord(a|e)|me avis(a|e)",
+  "latin_words": ["não", "você", "voce", "está", "estou", "então", "também", "isso", "aqui", "agora", "hoje", "amanhã", "obrigado", "obrigada", "quero", "preciso", "minha", "meu", "para", "pra", "com", "uma", "que", "porque", "quando", "onde", "fazer", "pode", "tem", "tenho", "muito", "mais", "ainda", "depois"],
+  "checked_by": "PENDENTE: leia as frases de yes e no antes de instalar"
+}

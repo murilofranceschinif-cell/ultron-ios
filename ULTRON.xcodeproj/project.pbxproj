@@ -1,0 +1,610 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DF4C947398BB58F7B1C2445 /* ConfirmCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833DF367897184DA7530F948 /* ConfirmCenter.swift */; };
+		15C98D2D40B6F3F498A5B53D /* ComputerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34971F966A1CE8643F15A10 /* ComputerView.swift */; };
+		2CE43187E19D7F280F331AAD /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E838AD27F5860117A1C1C687 /* Intents.swift */; };
+		32C80C418C213D14A88E550B /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F47730C436838DD8EC39E82 /* AppModel.swift */; };
+		3326BE14AD6DC7C144D008CB /* PhoneTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC4BEA49318573BA7A3657E /* PhoneTools.swift */; };
+		3AA812F7255D282478058E4B /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1DC56765E12A70DE647AEBF /* HistoryView.swift */; };
+		4B92BFEA191F6446C717DA9C /* OrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CA63EC28235F1AE79FA4E8B /* OrbView.swift */; };
+		5E43B460AB9CFD45F518B3C5 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5778CFE06C3EBF148AFD7EEC /* OnboardingView.swift */; };
+		61FA3F700B5C5909610EA562 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240DDC03E8654609A5899042 /* HomeView.swift */; };
+		6B0DC53D8D27582CC9A843B5 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 309DF62CA859B7C0861D409C /* Speaker.swift */; };
+		7527CD06A5E14716B4FCFC21 /* UltronCore in Frameworks */ = {isa = PBXBuildFile; productRef = BC51475B22E0BFA3B6034737 /* UltronCore */; };
+		7DA6979A9A4CF2B7AA79D941 /* ULTRONApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2962A3C2C13A5D82DACB3FC5 /* ULTRONApp.swift */; };
+		87B86DE45BEB35D9231902AB /* ULTRONUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C75E81BB707FAF99218FD6 /* ULTRONUITests.swift */; };
+		94C1C0EA0A4B6D4314F53C5C /* AppleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6C77EF5E24E5DDDAC66B77 /* AppleModel.swift */; };
+		9903F0EE52C2A0B189D7B50A /* PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86DAD6583D1F16E301878FB /* PermissionsView.swift */; };
+		A6FEE2AE89550E21F8553C20 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A5C0440911DBA8D9812696 /* SettingsView.swift */; };
+		A9632A78013B80986E2F2F1A /* AgendaTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3617EED3CB22B88BB19E7ABA /* AgendaTools.swift */; };
+		B4059D13E553B9D8E6840256 /* Listener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB2AC2DF9D99C9212CEFD32 /* Listener.swift */; };
+		C4EEDEA12F21DA6254D59E5F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 68E8AC3300F6068A77473531 /* Assets.xcassets */; };
+		CAAEA50F132BF4C48B03A271 /* AlarmTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 536A8446A66987A2F373A8F4 /* AlarmTools.swift */; };
+		CE4D2C3B883FDE62C4C6CA07 /* MemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BEE1193857A26FA2B021558 /* MemoryView.swift */; };
+		DEC31FA41CEA7BB0E047900A /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87AFBBCB61B0A2834BE282D4 /* Vault.swift */; };
+		E2F0DB51AD6A7EE90AC69FA3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 01230F5846E623C21E09E62F /* PrivacyInfo.xcprivacy */; };
+		E9878A67C9571AD76DBD1435 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61166A7BA8551EFEC6FC9B4 /* Preferences.swift */; };
+		F922D225143B11BEE59B6F10 /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D1FAAD62B2EBB9A8972745 /* Style.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8EAE0667A5D4BE33FDE4591A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F22C5EE6D3C8BFB5ACFB5F2C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3D9774150E67F6E90BA0AA71;
+			remoteInfo = ULTRON;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01230F5846E623C21E09E62F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1CA63EC28235F1AE79FA4E8B /* OrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrbView.swift; sourceTree = "<group>"; };
+		1CB2AC2DF9D99C9212CEFD32 /* Listener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listener.swift; sourceTree = "<group>"; };
+		240DDC03E8654609A5899042 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		2962A3C2C13A5D82DACB3FC5 /* ULTRONApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ULTRONApp.swift; sourceTree = "<group>"; };
+		29D1FAAD62B2EBB9A8972745 /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
+		309DF62CA859B7C0861D409C /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		3617EED3CB22B88BB19E7ABA /* AgendaTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgendaTools.swift; sourceTree = "<group>"; };
+		3BEE1193857A26FA2B021558 /* MemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryView.swift; sourceTree = "<group>"; };
+		3E6C77EF5E24E5DDDAC66B77 /* AppleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleModel.swift; sourceTree = "<group>"; };
+		3F47730C436838DD8EC39E82 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		536A8446A66987A2F373A8F4 /* AlarmTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmTools.swift; sourceTree = "<group>"; };
+		5778CFE06C3EBF148AFD7EEC /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		68E8AC3300F6068A77473531 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		833DF367897184DA7530F948 /* ConfirmCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmCenter.swift; sourceTree = "<group>"; };
+		87AFBBCB61B0A2834BE282D4 /* Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
+		A1DC56765E12A70DE647AEBF /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		A34971F966A1CE8643F15A10 /* ComputerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComputerView.swift; sourceTree = "<group>"; };
+		A3C75E81BB707FAF99218FD6 /* ULTRONUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ULTRONUITests.swift; sourceTree = "<group>"; };
+		A61166A7BA8551EFEC6FC9B4 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		A78DD8F7830B954429D383B3 /* ULTRONUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ULTRONUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A86DAD6583D1F16E301878FB /* PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsView.swift; sourceTree = "<group>"; };
+		BBC4BEA49318573BA7A3657E /* PhoneTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneTools.swift; sourceTree = "<group>"; };
+		D189CA6646F362AAE9A4828F /* UltronCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = UltronCore; path = UltronCore; sourceTree = SOURCE_ROOT; };
+		D31CB21B015ABB8FC21CFB45 /* ULTRON.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ULTRON.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC76DCB640B7FCC9441497D4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E838AD27F5860117A1C1C687 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		F1A5C0440911DBA8D9812696 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C45003A47673C361C90E1413 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7527CD06A5E14716B4FCFC21 /* UltronCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0AE6D21390E23AA3D4AFD149 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				D189CA6646F362AAE9A4828F /* UltronCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		1A9691FAEB063DB0F7C45AAA /* Tools */ = {
+			isa = PBXGroup;
+			children = (
+				3617EED3CB22B88BB19E7ABA /* AgendaTools.swift */,
+				536A8446A66987A2F373A8F4 /* AlarmTools.swift */,
+				BBC4BEA49318573BA7A3657E /* PhoneTools.swift */,
+			);
+			path = Tools;
+			sourceTree = "<group>";
+		};
+		3E958638560B9E2FD973A71D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				68E8AC3300F6068A77473531 /* Assets.xcassets */,
+				DC76DCB640B7FCC9441497D4 /* Info.plist */,
+				01230F5846E623C21E09E62F /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5E84CE63A6F434896C7F384E /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				A3C75E81BB707FAF99218FD6 /* ULTRONUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		A240FE92C688307466F9BAB8 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				3F47730C436838DD8EC39E82 /* AppModel.swift */,
+				833DF367897184DA7530F948 /* ConfirmCenter.swift */,
+				A61166A7BA8551EFEC6FC9B4 /* Preferences.swift */,
+				87AFBBCB61B0A2834BE282D4 /* Vault.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		B34A6B21708A8BFC06470B2D /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				E838AD27F5860117A1C1C687 /* Intents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		B392825BC7A6A27270C25CA4 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				A34971F966A1CE8643F15A10 /* ComputerView.swift */,
+				A1DC56765E12A70DE647AEBF /* HistoryView.swift */,
+				240DDC03E8654609A5899042 /* HomeView.swift */,
+				3BEE1193857A26FA2B021558 /* MemoryView.swift */,
+				5778CFE06C3EBF148AFD7EEC /* OnboardingView.swift */,
+				A86DAD6583D1F16E301878FB /* PermissionsView.swift */,
+				F1A5C0440911DBA8D9812696 /* SettingsView.swift */,
+				29D1FAAD62B2EBB9A8972745 /* Style.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		B60D9203B919CAB32F00734D /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2962A3C2C13A5D82DACB3FC5 /* ULTRONApp.swift */,
+				B34A6B21708A8BFC06470B2D /* Intents */,
+				A240FE92C688307466F9BAB8 /* Model */,
+				F4B20671C551BEDC960263EC /* Orb */,
+				B392825BC7A6A27270C25CA4 /* Screens */,
+				1A9691FAEB063DB0F7C45AAA /* Tools */,
+				D634BAEAF2AE3A491AA4AFA0 /* Voice */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		C3937B9D11D228C23E7DC33F = {
+			isa = PBXGroup;
+			children = (
+				EB9E01930CC800A4B1AF3111 /* App */,
+				0AE6D21390E23AA3D4AFD149 /* Packages */,
+				CD6FE961308DCAFBBBC3B106 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CD6FE961308DCAFBBBC3B106 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D31CB21B015ABB8FC21CFB45 /* ULTRON.app */,
+				A78DD8F7830B954429D383B3 /* ULTRONUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D634BAEAF2AE3A491AA4AFA0 /* Voice */ = {
+			isa = PBXGroup;
+			children = (
+				3E6C77EF5E24E5DDDAC66B77 /* AppleModel.swift */,
+				1CB2AC2DF9D99C9212CEFD32 /* Listener.swift */,
+				309DF62CA859B7C0861D409C /* Speaker.swift */,
+			);
+			path = Voice;
+			sourceTree = "<group>";
+		};
+		EB9E01930CC800A4B1AF3111 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3E958638560B9E2FD973A71D /* Resources */,
+				B60D9203B919CAB32F00734D /* Sources */,
+				5E84CE63A6F434896C7F384E /* UITests */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F4B20671C551BEDC960263EC /* Orb */ = {
+			isa = PBXGroup;
+			children = (
+				1CA63EC28235F1AE79FA4E8B /* OrbView.swift */,
+			);
+			path = Orb;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3D9774150E67F6E90BA0AA71 /* ULTRON */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C4360B03E3B1BB07FF10305B /* Build configuration list for PBXNativeTarget "ULTRON" */;
+			buildPhases = (
+				3BC09A2612A436816DAD67E0 /* Sources */,
+				B78D73D60B1677BF4BF83ECF /* Resources */,
+				C45003A47673C361C90E1413 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ULTRON;
+			packageProductDependencies = (
+				BC51475B22E0BFA3B6034737 /* UltronCore */,
+			);
+			productName = ULTRON;
+			productReference = D31CB21B015ABB8FC21CFB45 /* ULTRON.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DEE4D2E5638589433AD095BB /* ULTRONUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 630597CA1FA20BB334233B60 /* Build configuration list for PBXNativeTarget "ULTRONUITests" */;
+			buildPhases = (
+				401753FD287EE8A92B4D77A0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				57911036B46A4A3CEDD8EE45 /* PBXTargetDependency */,
+			);
+			name = ULTRONUITests;
+			packageProductDependencies = (
+			);
+			productName = ULTRONUITests;
+			productReference = A78DD8F7830B954429D383B3 /* ULTRONUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F22C5EE6D3C8BFB5ACFB5F2C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3D9774150E67F6E90BA0AA71 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					DEE4D2E5638589433AD095BB = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 3D9774150E67F6E90BA0AA71;
+					};
+				};
+			};
+			buildConfigurationList = DBC0CF1854D890B49D8198F6 /* Build configuration list for PBXProject "ULTRON" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "pt-BR";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"pt-BR",
+			);
+			mainGroup = C3937B9D11D228C23E7DC33F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				53E9173E2E24BC9C44624656 /* XCLocalSwiftPackageReference "UltronCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3D9774150E67F6E90BA0AA71 /* ULTRON */,
+				DEE4D2E5638589433AD095BB /* ULTRONUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B78D73D60B1677BF4BF83ECF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4EEDEA12F21DA6254D59E5F /* Assets.xcassets in Resources */,
+				E2F0DB51AD6A7EE90AC69FA3 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3BC09A2612A436816DAD67E0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9632A78013B80986E2F2F1A /* AgendaTools.swift in Sources */,
+				CAAEA50F132BF4C48B03A271 /* AlarmTools.swift in Sources */,
+				32C80C418C213D14A88E550B /* AppModel.swift in Sources */,
+				94C1C0EA0A4B6D4314F53C5C /* AppleModel.swift in Sources */,
+				15C98D2D40B6F3F498A5B53D /* ComputerView.swift in Sources */,
+				0DF4C947398BB58F7B1C2445 /* ConfirmCenter.swift in Sources */,
+				3AA812F7255D282478058E4B /* HistoryView.swift in Sources */,
+				61FA3F700B5C5909610EA562 /* HomeView.swift in Sources */,
+				2CE43187E19D7F280F331AAD /* Intents.swift in Sources */,
+				B4059D13E553B9D8E6840256 /* Listener.swift in Sources */,
+				CE4D2C3B883FDE62C4C6CA07 /* MemoryView.swift in Sources */,
+				5E43B460AB9CFD45F518B3C5 /* OnboardingView.swift in Sources */,
+				4B92BFEA191F6446C717DA9C /* OrbView.swift in Sources */,
+				9903F0EE52C2A0B189D7B50A /* PermissionsView.swift in Sources */,
+				3326BE14AD6DC7C144D008CB /* PhoneTools.swift in Sources */,
+				E9878A67C9571AD76DBD1435 /* Preferences.swift in Sources */,
+				A6FEE2AE89550E21F8553C20 /* SettingsView.swift in Sources */,
+				6B0DC53D8D27582CC9A843B5 /* Speaker.swift in Sources */,
+				F922D225143B11BEE59B6F10 /* Style.swift in Sources */,
+				7DA6979A9A4CF2B7AA79D941 /* ULTRONApp.swift in Sources */,
+				DEC31FA41CEA7BB0E047900A /* Vault.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		401753FD287EE8A92B4D77A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87B86DE45BEB35D9231902AB /* ULTRONUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		57911036B46A4A3CEDD8EE45 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3D9774150E67F6E90BA0AA71 /* ULTRON */;
+			targetProxy = 8EAE0667A5D4BE33FDE4591A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		075D71FCABFD80E1E890FA66 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2B3C1CC7F58C045A2CCDB125 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = br.ultron.app;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		94EAB79F88230ECC2125F49D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = br.ultron.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ULTRON;
+			};
+			name = Release;
+		};
+		AD61F969F603629A506385A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = br.ultron.app;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E7E70166A90A5C585917A6A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = br.ultron.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ULTRON;
+			};
+			name = Debug;
+		};
+		FCF05874DFD5FAE7D8853A3A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		630597CA1FA20BB334233B60 /* Build configuration list for PBXNativeTarget "ULTRONUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7E70166A90A5C585917A6A8 /* Debug */,
+				94EAB79F88230ECC2125F49D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C4360B03E3B1BB07FF10305B /* Build configuration list for PBXNativeTarget "ULTRON" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B3C1CC7F58C045A2CCDB125 /* Debug */,
+				AD61F969F603629A506385A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DBC0CF1854D890B49D8198F6 /* Build configuration list for PBXProject "ULTRON" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				075D71FCABFD80E1E890FA66 /* Debug */,
+				FCF05874DFD5FAE7D8853A3A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		53E9173E2E24BC9C44624656 /* XCLocalSwiftPackageReference "UltronCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = UltronCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BC51475B22E0BFA3B6034737 /* UltronCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UltronCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F22C5EE6D3C8BFB5ACFB5F2C /* Project object */;
+}

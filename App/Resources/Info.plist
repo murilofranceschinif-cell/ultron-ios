@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>ULTRON</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>pt-BR</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>O ULTRON cria alarmes e timers quando você pede.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>O ULTRON consulta sua agenda e marca compromissos quando você pede.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>O ULTRON usa a câmera para ler o QR Code do seu computador e para a lanterna.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>O ULTRON procura o telefone de quem você pede para ligar ou escrever.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>O ULTRON usa o Face ID para proteger suas conversas e memórias.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>O ULTRON usa o microfone para ouvir o que você pede. Ele só liga quando você toca ou com a ativação por voz ligada e o app aberto.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>O ULTRON cria, lista e conclui lembretes quando você pede.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>O ULTRON transforma sua fala em texto. Quando o iPhone sabe fazer isso sozinho, o áudio não sai do aparelho; senão, a Apple transcreve.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Launch</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+</dict>
+</plist>

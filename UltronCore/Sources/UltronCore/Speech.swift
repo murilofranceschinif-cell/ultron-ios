@@ -149,3 +149,22 @@ public enum Speech {
         return t.matches("^\(yes)(?: (?:\(yes)|ultron|por favor|senhor|ai))*$") ? true : nil
     }
 }
+
+/// O reconhecedor do iPhone às vezes recomeça o texto do zero depois de uma pausa, sem avisar.
+/// Aqui o começo da frase não se perde.
+public struct SpokenText: Sendable {
+    private var closed = ""
+    private var last = ""
+    public init() {}
+
+    public mutating func add(_ text: String) -> String {
+        let new = text.words, old = last.words
+        if !new.isEmpty, old.count >= 2, new.count * 2 <= old.count + 1, new[0] != old[0] {
+            closed = closed.isEmpty ? last : closed + " " + last
+        } else if !closed.isEmpty, new.count >= closed.words.count, new.starts(with: closed.words.prefix(3)) {
+            closed = "" // voltou a mandar o texto inteiro
+        }
+        if !new.isEmpty { last = text }
+        return closed.isEmpty ? text : text.isEmpty ? closed : closed + " " + text
+    }
+}
