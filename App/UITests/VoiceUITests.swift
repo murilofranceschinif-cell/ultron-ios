@@ -18,12 +18,16 @@ final class VoiceUITests: XCTestCase {
         app.launch()
         let next = app.buttons["continuar"]
         XCTAssertTrue(next.waitForExistence(timeout: 30))
-        for _ in 0..<6 { next.tap() }
-        XCTAssertTrue(app.buttons["microfone"].waitForExistence(timeout: 10))
+        for i in 0..<6 {
+            XCTAssertTrue(app.descendants(matching: .any)["passo-\(i)"].firstMatch.waitForExistence(timeout: 10), "passo \(i)")
+            next.tap()
+        }
+        XCTAssertTrue(app.buttons["microfone"].waitForExistence(timeout: 20))
     }
 
     override func tearDown() {
         guard folder != nil else { return }
+        showIfFailed(app)
         let a = XCTAttachment(string: log)
         a.name = "registro-\(name)"
         a.lifetime = .keepAlways
@@ -56,19 +60,10 @@ final class VoiceUITests: XCTestCase {
         add(a)
     }
 
-    func allow(_ seconds: TimeInterval) {
-        let end = Date().addingTimeInterval(seconds)
-        while Date() < end {
-            for b in ["Permitir", "Allow", "OK"] where springboard.alerts.buttons[b].exists { springboard.alerts.buttons[b].tap() }
-            usleep(200_000)
-        }
-    }
-
     /// Toca no microfone e responde às permissões na primeira vez.
     func openMic() {
         app.buttons["microfone"].tap()
-        let end = Date().addingTimeInterval(20)
-        while Date() < end, !log.contains("fase listening") { allow(0.5) }
+        allow(until: { self.log.contains("fase listening") }, 30)
         wait("fase listening", 2)
     }
 
@@ -165,8 +160,7 @@ final class VoiceUITests: XCTestCase {
     func testTimerRings() {
         openMic()
         play("timer")
-        let end = Date().addingTimeInterval(20)
-        while Date() < end, !log.contains("ultron: ") { allow(0.5) }
+        allow(until: { self.log.contains("ultron: ") }, 30)
         let i = wait("ultron: .*timer", 5)
         print("MEDIDA timer: \(lines[i])")
         XCUIDevice.shared.press(.home) // com o app fora da tela

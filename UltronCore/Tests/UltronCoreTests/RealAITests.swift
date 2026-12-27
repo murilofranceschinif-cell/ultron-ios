@@ -66,6 +66,7 @@ final class RealAITests: XCTestCase {
         let r = try await ask("Quem é você?")
         XCTAssertTrue(r.text.uppercased().contains("ULTRON"), r.text + r.notes.joined())
         XCTAssertFalse(r.text.contains("Gemini"), r.text)
+        XCTAssertNotNil(r.by, "foi a resposta pronta, não a IA")
     }
     func testRemembersTheConversation() async throws {
         let r = try await ask("E quantos habitantes tem lá?", history: [ChatMessage(.user, "Qual a capital da Bahia?"), ChatMessage(.assistant, "Salvador.")])

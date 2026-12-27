@@ -121,4 +121,24 @@ final class RealInternetTests: XCTestCase {
         let why = await ModelClient(http: URLSessionTransport()).tryRoute(route)
         XCTAssertTrue(why?.contains("não aceitou a chave") ?? false, why ?? "nil")
     }
+
+    func use(_ t: SimpleTool, _ args: JSONValue) async throws -> String {
+        guard ProcessInfo.processInfo.environment["ULTRON_NET"] != nil else { throw XCTSkip("sem internet") }
+        let r = try await t.run(args)
+        print("INTERNET \(t.spec.name): \(r.text.prefix(300))")
+        XCTAssertTrue(r.ok, r.text)
+        return r.text
+    }
+    func testWeather() async throws {
+        let t = try await use(CoreTools.weather(URLSessionTransport()) { "" }, ["place": "Santos"])
+        XCTAssertTrue(t.contains("grau") || t.contains("°"), t)
+    }
+    func testNews() async throws {
+        let t = try await use(CoreTools.news(URLSessionTransport()), [:])
+        XCTAssertGreaterThan(t.count, 80)
+    }
+    func testSearch() async throws {
+        let t = try await use(CoreTools.search(URLSessionTransport()), ["query": "população de Salvador Bahia"])
+        XCTAssertTrue(t.contains("Salvador"), t)
+    }
 }

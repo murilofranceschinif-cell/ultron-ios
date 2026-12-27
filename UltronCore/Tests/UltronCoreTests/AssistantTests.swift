@@ -133,6 +133,28 @@ final class AssistantTests: XCTestCase {
         XCTAssertEqual(o.by, "OpenRouter")
     }
 
+    /// Com outro modelo na fila, um servidor lotado não segura a conversa por 25 segundos.
+    func testCrowdedModelDoesNotHoldTheConversation() async {
+        keys = [.google: "AIzaX", .openrouter: "sk-or-x"]
+        http.on("googleapis", .hang)
+        http.on("openrouter.ai", sse("Cheguei."))
+        let start = Date()
+        let o = await say("me conta uma história", to: assistant(patience: 60))
+        XCTAssertEqual(o.by, "OpenRouter")
+        XCTAssertLessThan(-start.timeIntervalSinceNow, 20)
+    }
+
+    func testRestDoublesUntilItWorks() {
+        let r = Resting(), route = BrainSettings().cloudRoutes(keys: [.google: "AIzaX"])[0], t0 = Date()
+        r.rest(route)
+        XCTAssertFalse(r.has(route, at: t0.addingTimeInterval(70)))
+        r.rest(route)
+        XCTAssertTrue(r.has(route, at: t0.addingTimeInterval(110)))
+        r.worked(route)
+        r.rest(route)
+        XCTAssertFalse(r.has(route, at: t0.addingTimeInterval(70)))
+    }
+
     func testPaidProvidersNeedConsent() {
         var b = BrainSettings()
         let k: [Provider: String] = [.claude: "sk-ant", .google: "AIza"]

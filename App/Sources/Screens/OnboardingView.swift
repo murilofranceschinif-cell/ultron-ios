@@ -12,7 +12,8 @@ struct OnboardingView: View {
             HStack(spacing: 6) {
                 ForEach(0...last, id: \.self) { i in Capsule().fill(i <= page ? Color.ultron : .white.opacity(0.14)).frame(height: 3) }
             }
-            .padding(.horizontal, 24).padding(.top, 8).accessibilityHidden(true)
+            .padding(.horizontal, 24).padding(.top, 8)
+            .accessibilityElement().accessibilityLabel("Passo \(page + 1) de \(last + 1)").accessibilityIdentifier("passo-\(page)")
             content.frame(maxHeight: .infinity)
             HStack(spacing: 12) {
                 if page > 0 { Button("Voltar") { page -= 1 }.buttonStyle(QuietButton()) }

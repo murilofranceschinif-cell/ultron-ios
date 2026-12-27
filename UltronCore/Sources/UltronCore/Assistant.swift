@@ -143,13 +143,16 @@ public final class Assistant: Sendable {
         if mode == .auto || mode == .pc, pcState.isOnline, let r = try? await pc.route() { routes.append(r) }
         if mode == .auto || mode == .cloud { routes += config.brain.cloudRoutes(keys: config.keys) }
         let awake = routes.filter { !resting.has($0) }
-        for route in awake.isEmpty ? routes : awake {
+        let turns = awake.isEmpty ? routes : awake
+        for (i, route) in turns.enumerated() {
             if Task.isCancelled { return }
             // O histórico só chega ao computador do próprio usuário ou ao provedor que ele escolheu.
             var specs = available
             if pcState.isOnline, let ask = tools["ask_pc"]?.spec { specs.append(ask) }
-            switch await converse(route, &messages, specs, turn, emit) {
+            // O computador pode precisar carregar o modelo: esse tem o tempo inteiro.
+            switch await converse(route, &messages, specs, turn, hurry: i + 1 < turns.count && !route.isPC, emit) {
             case .answered:
+                resting.worked(route)
                 emit(.answeredBy(route.name))
                 return
             case .stopped: return
@@ -203,13 +206,13 @@ public final class Assistant: Sendable {
 
     private enum Outcome { case answered, stopped, failed(String) }
 
-    private func converse(_ route: Route, _ messages: inout [ChatMessage], _ specs: [ToolSpec], _ turn: TurnState, _ emit: @escaping Emit) async -> Outcome {
+    private func converse(_ route: Route, _ messages: inout [ChatMessage], _ specs: [ToolSpec], _ turn: TurnState, hurry: Bool, _ emit: @escaping Emit) async -> Outcome {
         var done: Set<String> = []
         for round in 0...Self.maxRounds {
             emit(.status(nil))
             var text = "", calls: [ToolCall] = []
             do {
-                for try await e in models.ask(route, messages: messages, tools: round < Self.maxRounds ? specs : []) {
+                for try await e in models.ask(route, messages: messages, tools: round < Self.maxRounds ? specs : [], hurry: hurry) {
                     switch e {
                     case .text(let t):
                         text += t
@@ -353,8 +356,17 @@ final class Resting: @unchecked Sendable {
     private let lock = NSLock()
     private var until: [String: Date] = [:]
     private func key(_ r: Route) -> String { r.url.absoluteString + r.model + (r.headers["Authorization"] ?? "") }
-    func rest(_ r: Route) { lock.withLock { until[key(r)] = Date().addingTimeInterval(60) } }
-    func has(_ r: Route) -> Bool { lock.withLock { until[key(r)].map { $0 > Date() } ?? false } }
+    private var times: [String: Int] = [:]
+    /// Um minuto; se continuar falhando, dobra até 16.
+    func rest(_ r: Route) {
+        lock.withLock {
+            let n = times[key(r), default: 0]
+            times[key(r)] = min(4, n + 1)
+            until[key(r)] = Date().addingTimeInterval(60 * Double(1 << n))
+        }
+    }
+    func worked(_ r: Route) { lock.withLock { times[key(r)] = nil } }
+    func has(_ r: Route, at now: Date = Date()) -> Bool { lock.withLock { until[key(r)].map { $0 > now } ?? false } }
 }
 
 /// Pede ao computador o que só ele sabe fazer.

@@ -8,16 +8,10 @@ final class ULTRONUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-teste"]
-        // Os avisos de permissão do iOS aparecem por cima do app.
-        addUIInterruptionMonitor(withDescription: "permissão") { alert in
-            for name in ["Permitir Acesso Total", "Permitir acesso total", "Allow Full Access", "Permitir", "Allow", "OK"] where alert.buttons[name].exists {
-                alert.buttons[name].tap()
-                return true
-            }
-            return false
-        }
         app.launch()
     }
+
+    override func tearDown() { showIfFailed(app) }
 
     func shot(_ name: String) {
         let a = XCTAttachment(screenshot: app.screenshot())
@@ -31,9 +25,10 @@ final class ULTRONUITests: XCTestCase {
         XCTAssertTrue(next.waitForExistence(timeout: 20))
         for i in 0..<6 {
             if photos { sleep(2); shot("intro-\(i)") }
+            XCTAssertTrue(app.descendants(matching: .any)["passo-\(i)"].firstMatch.waitForExistence(timeout: 10), "passo \(i)")
             next.tap()
         }
-        XCTAssertTrue(app.buttons["microfone"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["microfone"].waitForExistence(timeout: 20))
     }
 
     func ask(_ text: String) {
@@ -93,9 +88,8 @@ final class ULTRONUITests: XCTestCase {
     func testReminderAndConfirmation() {
         skipIntro()
         ask("Me lembre de pagar a luz amanhã às 9h")
-        sleep(2)
-        app.tap() // deixa o aviso de permissão ser respondido
-        XCTAssertTrue(said("Lembrete criado", 25))
+        allow(until: { self.said("Lembrete criado", 1) }, 40)
+        XCTAssertTrue(said("Lembrete criado"))
         ask("Ligue para 11 4002-8922")
         let cancel = app.buttons["cancelar"]
         XCTAssertTrue(cancel.waitForExistence(timeout: 10), "ligar pede confirmação")
@@ -124,5 +118,26 @@ final class ULTRONUITests: XCTestCase {
         app.terminate()
         app.launch()
         XCTAssertTrue(app.buttons["continuar"].waitForExistence(timeout: 20))
+    }
+}
+
+extension XCTestCase {
+    /// Responde aos avisos de permissão do iOS, que aparecem por cima do app, quando eles chegarem.
+    func allow(until done: () -> Bool, _ seconds: TimeInterval) {
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let end = Date().addingTimeInterval(seconds)
+        while Date() < end, !done() {
+            for name in ["Permitir Acesso Total", "Permitir acesso total", "Allow Full Access", "Permitir", "Allow", "OK"] where board.alerts.buttons[name].exists {
+                board.alerts.buttons[name].tap()
+                break
+            }
+            usleep(200_000)
+        }
+    }
+
+    /// Escreve no registro o que estava na tela quando o teste falhou.
+    func showIfFailed(_ app: XCUIApplication?) {
+        guard let app, (testRun?.failureCount ?? 0) > 0 else { return }
+        print("REGISTRO tela de \(name)\n" + app.debugDescription.split(separator: "\n").prefix(90).map { "  | " + $0.prefix(230) }.joined(separator: "\n"))
     }
 }

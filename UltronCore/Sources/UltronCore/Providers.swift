@@ -191,11 +191,13 @@ public struct ModelClient: Sendable {
     }
 
     struct Slow: Error {}
+    static let hurried: TimeInterval = 6
 
-    public func ask(_ route: Route, messages: [ChatMessage], tools: [ToolSpec], maxTokens: Int = 1500) -> AsyncThrowingStream<ModelEvent, Error> {
+    public func ask(_ route: Route, messages: [ChatMessage], tools: [ToolSpec], maxTokens: Int = 1500, hurry: Bool = false) -> AsyncThrowingStream<ModelEvent, Error> {
         let request = HTTPRequest.json(route.url, route.body(messages: messages, tools: tools, maxTokens: maxTokens),
                                        headers: route.headers.merging(["Accept": "text/event-stream"]) { a, _ in a }, timeout: 90)
-        let patience = self.patience, http = self.http
+        // Com outro modelo na fila, ninguém fica 25 segundos olhando para um servidor lotado.
+        let patience = hurry ? min(self.patience, Self.hurried) : self.patience, http = self.http
         return AsyncThrowingStream { out in
             let first = Flag()
             let reader = Task {
