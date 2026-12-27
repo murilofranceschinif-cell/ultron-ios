@@ -61,3 +61,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: fotos-e-registro, path: "fotos" }
+
+  # Só publica o que compilou e passou em todos os testes.
+  publicar:
+    needs: [nucleo, ipa, simulador]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Publicar a versão de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd fotos-e-registro && zip -qr ../fotos-das-telas.zip .)
+          gh release delete teste --yes --cleanup-tag || true
+          gh release create teste --prerelease --target "$GITHUB_SHA" --title "ULTRON 1.0 (teste)" \
+            --notes "Arquivo sem assinatura: só abre no iPhone depois de instalado com o seu Apple ID. Passo a passo em docs/INSTALACAO.md." \
+            ULTRON-sem-assinatura/ULTRON-sem-assinatura.ipa fotos-das-telas.zip

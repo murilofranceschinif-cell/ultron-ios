@@ -66,7 +66,7 @@ final class Listener {
 
     private func open() throws {
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP])
+        try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP])
         try session.setActive(true)
         let e = AVAudioEngine()
         // Cancelamento de eco: o ULTRON não ouve a própria voz. Se o aparelho não tiver, o texto ainda é filtrado.

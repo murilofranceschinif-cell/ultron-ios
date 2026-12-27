@@ -21,7 +21,7 @@ Renovar não apaga conversas nem memórias, desde que você não remova o app.
 
 ## B. Sem Mac
 
-1. No GitHub, abra **Actions › iOS**, a execução mais recente com ✓, e baixe **ULTRON-sem-assinatura**. Descompacte para obter o `.ipa`.
+1. No computador, baixe `ULTRON-sem-assinatura.ipa` em [Releases](https://github.com/murilofranceschinif-cell/ultron-ios/releases/tag/teste).
 2. Instale o [Sideloadly](https://sideloadly.io) ou o [AltStore](https://altstore.io) no computador e conecte o iPhone pelo cabo.
 3. Abra o `.ipa` no programa e entre com um Apple ID. São programas de terceiros, não da Apple: se preferir, crie um Apple ID só para isso.
 4. Faça os passos 4 e 6 do caminho A.
