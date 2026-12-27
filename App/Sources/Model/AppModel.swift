@@ -237,6 +237,7 @@ final class AppModel {
 
     private func show() {
         if phase != flow.phase {
+            Probe.log("fase \(flow.phase.rawValue)")
             if flow.phase == .thinking { thinkingSince = Date() }
             phase = flow.phase
             UIApplication.shared.isIdleTimerDisabled = phase != .idle && phase != .waiting
@@ -349,6 +350,7 @@ final class AppModel {
     }
 
     private func add(_ turn: Turn) {
+        Probe.log("\(turn.speaker == .user ? "você" : turn.speaker == .ultron ? "ultron" : "aviso"): \(turn.text)")
         turns.append(turn)
         let id = conversation, linked = pcHost != nil
         Task { await history.append([turn], to: id, queue: linked) }

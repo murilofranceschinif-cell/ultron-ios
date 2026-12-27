@@ -33,6 +33,9 @@ final class Listener {
     private var localFailed = false
     private var failures: [Date] = []
     private var configObserver: NSObjectProtocol?
+    #if DEBUG && targetEnvironment(simulator)
+    private var testMic: TestMic?
+    #endif
 
     var running: Bool { engine != nil }
     var worksOffline: Bool { recognizer?.supportsOnDeviceRecognition ?? false }
@@ -65,6 +68,17 @@ final class Listener {
     }
 
     private func open() throws {
+        #if DEBUG && targetEnvironment(simulator)
+        if Probe.folder != nil {
+            try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+            try AVAudioSession.sharedInstance().setActive(true)
+            let mic = TestMic(), pump = self.pump
+            mic.start { pump.take($0) }
+            testMic = mic
+            engine = AVAudioEngine()
+            return
+        }
+        #endif
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP])
         try session.setActive(true)
@@ -89,6 +103,14 @@ final class Listener {
     }
 
     private func close() {
+        #if DEBUG && targetEnvironment(simulator)
+        if let testMic {
+            testMic.stop()
+            self.testMic = nil
+            engine = nil
+            return
+        }
+        #endif
         if let configObserver { NotificationCenter.default.removeObserver(configObserver) }
         configObserver = nil
         engine?.inputNode.removeTap(onBus: 0)
@@ -130,6 +152,7 @@ final class Listener {
     private nonisolated static func recognize(_ recognizer: SFSpeechRecognizer, _ request: SFSpeechAudioBufferRecognitionRequest,
                                               _ done: @escaping @Sendable (String?, Bool, Bool) -> Void) -> SFSpeechRecognitionTask {
         recognizer.recognitionTask(with: request) { result, error in
+            if let error { Probe.log("erro do reconhecedor: \((error as NSError).domain) \((error as NSError).code) \(error.localizedDescription)") }
             done(result?.bestTranscription.formattedString, result?.isFinal ?? false, error != nil)
         }
     }
@@ -137,6 +160,7 @@ final class Listener {
     private func got(_ from: Int, _ heard: String?, _ final: Bool, _ failed: Bool, _ local: Bool) {
         guard from == generation, running else { return }
         if let heard {
+            Probe.log("ouviu (\(local ? "no aparelho" : "pela Apple")\(final ? ", fim" : "")): \(heard)")
             onHeard?(text.add(heard), final)
             return
         }
@@ -191,7 +215,7 @@ private final class MicPump: @unchecked Sendable {
         node.installTap(onBus: 0, bufferSize: 1024, format: format) { [self] buffer, _ in take(buffer) }
     }
 
-    private func take(_ buffer: AVAudioPCMBuffer) {
+    func take(_ buffer: AVAudioPCMBuffer) {
         guard let mono = Self.firstChannel(buffer), let samples = mono.floatChannelData?[0], mono.frameLength > 0 else { return }
         var sum: Float = 0
         for i in 0..<Int(mono.frameLength) { sum += samples[i] * samples[i] }

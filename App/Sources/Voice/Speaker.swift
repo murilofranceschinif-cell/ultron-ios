@@ -55,6 +55,7 @@ final class Speaker: NSObject {
 
     func say(_ text: String) {
         if !busy { spoken = [] }
+        Probe.log("vai falar: \(text)")
         let make = fromPC
         queue.append((text, make.map { f in Task { try? await f(text) } }))
         next()
@@ -64,7 +65,10 @@ final class Speaker: NSObject {
         turn += 1
         for q in queue { q.audio?.cancel() }
         queue = []
-        if current != nil { ended = Date() }
+        if current != nil {
+            ended = Date()
+            Probe.log("calou")
+        }
         current = nil
         synth.stopSpeaking(at: .immediate)
         player?.stop()
@@ -107,6 +111,7 @@ final class Speaker: NSObject {
                                                              AVSpeechUtteranceDefaultSpeechRate * Float(1 + (speed - 1) * 0.4)))
         u.pitchMultiplier = 0.92
         u.postUtteranceDelay = 0.05
+        Probe.log("voz: \(u.voice?.name ?? "nenhuma") \(u.voice?.language ?? "")")
         synth.speak(u)
         onStart?()
     }
@@ -142,6 +147,7 @@ extension Speaker: AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate {
     }
     nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
         let text = u.speechString
+        Probe.log("falou: \(text)")
         Task { @MainActor in self.finished(self.player == nil && self.current == text) }
     }
     nonisolated func audioPlayerDidFinishPlaying(_ p: AVAudioPlayer, successfully ok: Bool) {
